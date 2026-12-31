@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#14264f">
+  <title>BiteHub — Chips, Drinks & Food</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">🍟</span><span>BiteHub<small>Chips • Drinks • Food • More</small></span></a>
+    <nav><a href="#menu">Menu</a><a href="#track">Track order</a><button class="btn btn-light" id="adminOpen">Admin</button></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow">GOOD FOOD, EASY ORDERING</p><h1>Your favourites,<br><em>just a few taps away.</em></h1><p>Order chips, soda, juice and more from BiteHub.</p><a class="btn btn-orange" href="#menu">Explore the menu ↓</a></div>
+      <div class="hero-art" aria-label="Food illustration"><span>🍟</span><span>🥤</span><span>🍔</span></div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-heading"><div><p class="eyebrow">FRESH FROM OUR MENU</p><h2>What are you craving?</h2></div><input id="search" class="search" placeholder="Search food or drinks…"></div>
+      <div class="categories" id="categories"></div>
+      <div class="product-grid" id="products"><p>Loading menu…</p></div>
+    </section>
+
+    <section class="section order-section">
+      <div><p class="eyebrow">YOUR ORDER</p><h2>Ready to order?</h2><p class="muted">Add items to your cart, then enter your contact and delivery details.</p><div id="cart" class="cart-box"><p class="muted">Your cart is empty.</p></div></div>
+      <form id="checkout" class="form-card">
+        <h3>Customer details</h3>
+        <label>Full name<input name="name" required maxlength="100" placeholder="Your name"></label>
+        <label>Phone number<input name="phone" required type="tel" placeholder="07XXXXXXXX"></label>
+        <label>Delivery location<input name="location" required maxlength="250" placeholder="Street, area or landmark"></label>
+        <label>Additional instructions <span class="muted">(optional)</span><textarea name="instructions" maxlength="500" placeholder="Any special requests?"></textarea></label>
+        <button class="btn btn-primary full" type="submit">Send order request</button>
+        <p class="tiny muted">Submitting an order sends a request to the shop. Payment and delivery are confirmed by the administrator.</p>
+        <div id="checkoutMessage" role="status"></div>
+      </form>
+    </section>
+
+    <section class="section track-section" id="track">
+      <div><p class="eyebrow">ORDER UPDATES</p><h2>Track your order</h2><p class="muted">Enter the order code you received and the phone number used at checkout.</p></div>
+      <form id="trackForm" class="track-form"><input name="orderCode" required placeholder="Order code e.g. BH-AB12CD34"><input name="phone" required placeholder="Phone number"><button class="btn btn-primary">Find order</button></form>
+      <div id="trackResult"></div>
+    </section>
+  </main>
+  <footer><strong>BiteHub</strong><span>Good food. Simple ordering.</span></footer>
+
+  <div class="modal-backdrop hidden" id="adminModal">
+    <div class="modal">
+      <button class="close" id="adminClose" aria-label="Close">×</button>
+      <div id="loginPanel"><p class="eyebrow">STAFF ACCESS</p><h2>Admin sign in</h2><form id="loginForm"><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" required></label><button class="btn btn-primary full">Sign in</button><div id="loginMessage" role="status"></div></form></div>
+      <div id="adminPanel" class="hidden">
+        <div class="admin-head"><div><p class="eyebrow">BITEHUB CONTROL ROOM</p><h2>Admin dashboard</h2><p id="adminWelcome" class="muted"></p></div><button class="btn btn-light" id="logout">Log out</button></div>
+        <div class="stats" id="stats"></div>
+        <div class="admin-tabs"><button class="tab active" data-tab="ordersTab">Orders</button><button class="tab" data-tab="productsTab">Products</button><button class="tab super-only" data-tab="adminsTab">Administrators</button></div>
+        <div id="ordersTab"><h3>Recent orders</h3><div id="ordersList"></div></div>
+        <div id="productsTab" class="hidden"><h3>Add a food or drink</h3><form id="productForm" class="product-form" enctype="multipart/form-data"><input name="name" required placeholder="Product name"><input name="category" required placeholder="Category e.g. Chips, Drinks"><input name="price" required type="number" min="0" step="50" placeholder="Price in TZS"><textarea name="description" placeholder="Short description"></textarea><label class="upload-label">Product picture <input name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><button class="btn btn-primary">Add product</button><div id="productMessage" role="status"></div></form><div id="adminProducts"></div></div>
+        <div id="adminsTab" class="hidden"><h3>Add administrator</h3><form id="adminForm" class="product-form"><input name="name" required placeholder="Full name"><input name="email" required type="email" placeholder="Email"><input name="password" required type="password" minlength="10" placeholder="Temporary password (10+ characters)"><select name="role"><option value="staff">Staff admin</option><option value="manager">Manager</option></select><button class="btn btn-primary">Create administrator</button><div id="adminMessage" role="status"></div></form><div id="adminUsers"></div></div>
+      </div>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
